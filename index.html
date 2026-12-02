@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ah Pad Mysteries</title>
+<meta name="description" content="Ah Pad Mysteries: cyber wellness detective games for Nan Hua High School Sec 1 students.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{
+  --bg:#12131F; --ink:#F2F3FF; --muted:#A3A8C7; --card:#1D2033; --line:#2E3352; --soft:#272B45;
+  --pad:#7C5CFF; --pad-deep:#4E33C9; --screen:#EEE9FF; --face:#1A1530; --blush:#FF8FB1; --hl:#FFFFFF;
+  --sun:#FFD23F; --sun-ink:#2A2000; --good:#2EE6A6; --bad:#FF4D6D; --shadow:rgba(0,0,0,.5);
+  --f-title:"Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --f-body:"Nunito", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;
+  background:radial-gradient(900px 340px at 50% -80px, rgba(124,92,255,.30), transparent 70%), repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 4px), var(--bg);background-color:var(--bg);min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:26px}
+.hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center}
+.hero svg{width:100%;height:auto;filter:drop-shadow(0 0 18px rgba(124,92,255,.45))}
+.tag{font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
+h1{font-family:var(--f-title);font-weight:400;font-size:clamp(44px,9vw,72px);line-height:.95;margin:6px 0 10px;letter-spacing:.02em}
+h1 span{color:var(--pad)}
+.lead{margin:0;color:var(--muted)}
+h2{font-family:var(--f-title);font-weight:400;font-size:32px;letter-spacing:.03em;margin:0}
+.cases{display:flex;flex-direction:column;gap:14px}
+.case{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;transition:transform .15s,border-color .15s}
+a.case:hover{transform:translateY(-2px);border-color:var(--pad)}
+a.case:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.num{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font-family:var(--f-title);font-size:34px;background:var(--pad);color:#fff;box-shadow:0 4px 0 var(--pad-deep)}
+.case .mono{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.case b{display:block;font-family:var(--f-title);font-weight:400;font-size:28px;letter-spacing:.03em;line-height:1.05}
+.case p{margin:2px 0 0;font-size:15px;color:var(--muted)}
+.go{font-family:var(--f-title);font-size:22px;letter-spacing:.05em;color:var(--pad);white-space:nowrap}
+.case.soon{opacity:.55;border-style:dashed}
+.case.soon .num{background:var(--soft);color:var(--muted);box-shadow:none}
+.note{font-size:15px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+@media (max-width:560px){.hero{grid-template-columns:96px minmax(0,1fr);gap:14px}.case{grid-template-columns:48px minmax(0,1fr)}.num{width:46px;height:46px;font-size:26px}.go{grid-column:2}}
+.ap-wiggle{animation:bob 3.2s ease-in-out infinite;transform-origin:100px 230px}
+.ap-eyes{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+.ap-shadow{fill:var(--shadow)} .ap-body{fill:var(--pad)} .ap-screen{fill:var(--screen)} .ap-cam{fill:var(--pad-deep)}
+.ap-legs rect{fill:var(--pad-deep)} .ap-shoe{fill:var(--sun)}
+.ap-arm{fill:none;stroke:var(--pad-deep);stroke-width:12;stroke-linecap:round}
+.ap-glare{stroke:var(--hl);stroke-width:4;stroke-linecap:round;opacity:.8}
+.ap-eye{fill:var(--face)} .ap-hl{fill:var(--hl)} .ap-blush{fill:var(--blush);opacity:.75}
+.ap-line{fill:none;stroke:var(--face);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.ap-fill{fill:var(--face)} .ap-tongue{fill:var(--blush)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion: reduce){.ap-wiggle,.ap-eyes{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <svg viewBox="0 0 200 240" role="img" aria-label="Ah Pad the iPad, cheering">
+      <ellipse class="ap-shadow" cx="100" cy="231" rx="54" ry="7"/>
+      <g class="ap-wiggle">
+        <g class="ap-legs"><rect x="74" y="186" width="16" height="32" rx="8"/><rect x="110" y="186" width="16" height="32" rx="8"/></g>
+        <ellipse class="ap-shoe" cx="80" cy="220" rx="15" ry="8"/><ellipse class="ap-shoe" cx="120" cy="220" rx="15" ry="8"/>
+        <path class="ap-arm" d="M40 112 Q14 96 22 66"/><path class="ap-arm" d="M160 112 Q186 96 178 66"/>
+        <rect class="ap-body" x="38" y="26" width="124" height="168" rx="26"/>
+        <rect class="ap-screen" x="48" y="38" width="104" height="144" rx="15"/>
+        <circle class="ap-cam" cx="100" cy="32" r="2.6"/>
+        <path class="ap-glare" d="M126 50 L142 50"/><path class="ap-glare" d="M134 58 L142 58"/>
+        <path class="ap-line" d="M68 84 Q78 78 88 84"/><path class="ap-line" d="M112 84 Q122 78 132 84"/>
+        <g class="ap-eyes"><circle class="ap-eye" cx="78" cy="104" r="10"/><circle class="ap-eye" cx="122" cy="104" r="10"/>
+          <circle class="ap-hl" cx="81.5" cy="100" r="3.4"/><circle class="ap-hl" cx="125.5" cy="100" r="3.4"/></g>
+        <ellipse class="ap-blush" cx="64" cy="122" rx="8" ry="5"/><ellipse class="ap-blush" cx="136" cy="122" rx="8" ry="5"/>
+        <path class="ap-fill" d="M84 127 Q100 152 116 127 Z"/><path class="ap-tongue" d="M92 138 Q100 146 108 138 Q100 135 92 138 Z"/>
+      </g>
+    </svg>
+    <div>
+      <span class="tag">Nan Hua High School · Sec 1 Cyber Wellness</span>
+      <h1>Ah Pad <span>Mysteries</span></h1>
+      <p class="lead">Become a Tech Champion and help Ah Pad crack each case. Play them in order. Each case takes about 20 minutes.</p>
+    </div>
+  </header>
+
+  <section class="cases" aria-labelledby="cases-h">
+    <h2 id="cases-h">Choose a case</h2>
+    <a class="case" href="/AUP/">
+      <span class="num">1</span>
+      <span><span class="mono">Case 1 · Using your PLD the right way</span><b>The Case of Ah Pad</b><p>Why was Ah Pad summoned to WizHub? Check 8 memories before he is wiped at 8:00 am.</p></span>
+      <span class="go">Play →</span>
+    </a>
+    <a class="case" href="/hacked-account/">
+      <span class="num">2</span>
+      <span><span class="mono">Case 2 · Passphrases and EduPass</span><b>The Case of the Hacked Account</b><p>Someone broke into Mark's EduPass account. Find out how, then build a passphrase nobody can guess.</p></span>
+      <span class="go">Play →</span>
+    </a>
+    <div class="case soon" aria-disabled="true">
+      <span class="num">3</span>
+      <span><span class="mono">Coming soon</span><b>Case 3</b><p>Ah Pad has another mystery on the way...</p></span>
+    </div>
+  </section>
+
+  <p class="note">Your progress is saved on this device only. Never type a real password into any of these games.</p>
+</main>
+</body>
+</html>
